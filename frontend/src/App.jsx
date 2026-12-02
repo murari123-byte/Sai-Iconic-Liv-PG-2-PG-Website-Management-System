@@ -310,13 +310,13 @@ function App() {
 
           <div className="hero-content">
             <span className="hero-kicker">
-              <span /> MEN'S & CO-LIVING PG · HYDERABAD
+              <span /> MEN'S & CO-LIVING PG · <b>KOKAPET</b>, HYDERABAD
             </span>
 
             <h1>
               Your Second Home
               <br />
-              <em>in Hyderabad.</em>
+              <em>in <b>Kokapet</b>.</em>
             </h1>
 
             <p>
@@ -732,7 +732,7 @@ function App() {
             </span>
           </a>
 
-          <p>Your second home in Hyderabad.</p>
+          <p>Your second home in <b>Kokapet</b>.</p>
 
           <a
             className="footer-wa"
