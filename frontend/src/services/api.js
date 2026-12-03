@@ -1,8 +1,7 @@
-
 import axios from 'axios';
 
-const API_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost:8080/api';
+// Hardcoded to the live Render backend to bypass Vercel environment variable lookup issues
+const API_URL = 'https://sai-iconic-2-backend.onrender.com/api';
 
 const api = axios.create({
   baseURL: API_URL,
