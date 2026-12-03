@@ -90,11 +90,12 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
 
-        if ("*".equals(allowedOrigin)) {
-            configuration.setAllowedOriginPatterns(List.of("*"));
-        } else {
-            configuration.setAllowedOrigins(List.of(allowedOrigin));
-        }
+        // Allow any Vercel preview domain or localhost for maximum flexibility
+        configuration.setAllowedOriginPatterns(List.of(
+            "https://*.vercel.app",
+            "http://localhost:5173",
+            "http://localhost:3000"
+        ));
 
         configuration.setAllowedMethods(List.of(
             "GET",
