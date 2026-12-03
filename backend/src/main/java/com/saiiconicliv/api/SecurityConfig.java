@@ -1,4 +1,3 @@
-
 package com.saiiconicliv.api;
 
 import java.util.List;
@@ -91,7 +90,12 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(List.of(allowedOrigin));
+        if ("*".equals(allowedOrigin)) {
+            configuration.setAllowedOriginPatterns(List.of("*"));
+        } else {
+            configuration.setAllowedOrigins(List.of(allowedOrigin));
+        }
+
         configuration.setAllowedMethods(List.of(
             "GET",
             "POST",
@@ -100,10 +104,7 @@ public class SecurityConfig {
             "DELETE",
             "OPTIONS"
         ));
-        configuration.setAllowedHeaders(List.of(
-            "Authorization",
-            "Content-Type"
-        ));
+        configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(false);
 
         UrlBasedCorsConfigurationSource source =
