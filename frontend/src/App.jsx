@@ -279,16 +279,27 @@ function App() {
       return;
     }
 
-    try {
-      await axios.post(`${API}/enquiries`, payload);
-      setSubmitState('Thanks! Your enquiry has been submitted.');
-    } catch {
-      const text = `Hi, my name is ${payload.name}. I am interested in ${form.sharing} at Sai Iconic Liv PG-2. My phone number is ${payload.phone}. ${payload.message}`;
+    if (!/^\d{10}$/.test(payload.phone)) {
+      setSubmitState('Please enter a valid 10-digit phone number.');
+      return;
+    }
 
+    const text = `Hi, my name is ${payload.name}. I am interested in ${form.sharing} at Sai Iconic Liv PG-2. My phone number is ${payload.phone}. ${payload.message}`;
+
+    try {
+      // First, attempt to save to database for admin records
+      await axios.post(`${API}/enquiries`, payload);
+
+      // Then, always redirect to WhatsApp
       window.open(waLink(text), '_blank', 'noopener,noreferrer');
-      setSubmitState(
-        'Your enquiry is ready to send on WhatsApp. Please press Send in WhatsApp.'
-      );
+      setSubmitState('Enquiry saved and WhatsApp opened!');
+
+      // Reset form
+      setForm({ name: '', phone: '', sharing: '2 Sharing', message: '' });
+    } catch (error) {
+      // If DB save fails, still open WhatsApp as fallback
+      window.open(waLink(text), '_blank', 'noopener,noreferrer');
+      setSubmitState('Opening WhatsApp to send your enquiry...');
     }
   }
 
