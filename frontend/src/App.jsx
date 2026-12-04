@@ -291,15 +291,19 @@ function App() {
       await axios.post(`${API}/enquiries`, payload);
 
       // Then, always redirect to WhatsApp
-      window.open(waLink(text), '_blank', 'noopener,noreferrer');
-      setSubmitState('Enquiry saved and WhatsApp opened!');
+      setSubmitState('Enquiry saved! Opening WhatsApp...');
+      setTimeout(() => {
+        window.location.href = waLink(text);
+      }, 1000);
 
       // Reset form
       setForm({ name: '', phone: '', sharing: '2 Sharing', message: '' });
     } catch (error) {
       // If DB save fails, still open WhatsApp as fallback
-      window.open(waLink(text), '_blank', 'noopener,noreferrer');
       setSubmitState('Opening WhatsApp to send your enquiry...');
+      setTimeout(() => {
+        window.location.href = waLink(text);
+      }, 1000);
     }
   }
 
