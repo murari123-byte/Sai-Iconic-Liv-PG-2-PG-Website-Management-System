@@ -41,6 +41,8 @@ public class Resident {
     @Column(nullable = false)
     private String status = "ACTIVE";
 
+    private String aadharReference;
+
     private LocalDate vacatingDate;
 
     private LocalDateTime createdAt;
@@ -124,6 +126,14 @@ public class Resident {
 
     public void setVacatingDate(LocalDate vacatingDate) {
         this.vacatingDate = vacatingDate;
+    }
+
+    public String getAadharReference() {
+        return aadharReference;
+    }
+
+    public void setAadharReference(String aadharReference) {
+        this.aadharReference = aadharReference;
     }
 
     public LocalDateTime getCreatedAt() {
